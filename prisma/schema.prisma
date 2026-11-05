@@ -16,8 +16,8 @@ model User {
   id             Int      @id @default(autoincrement())
   email          String   @unique
   name           String?
-  hashedPassword String
-  createdAt      DateTime @default(now())
+  hashedPassword String   @map("hashed_password")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@map("users")
 }
@@ -31,9 +31,9 @@ model Work {
   id          Int      @id @default(autoincrement())
   title       String
   description String?
-  imageUrl    String?
+  imageUrl    String?  @map("image_url")
   status      Status   @default(DRAFT)
-  createdAt   DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@map("works")
 }
@@ -52,8 +52,8 @@ model Order {
   email       String
   message     String
   status      OrderStatus @default(PENDING)
-  createdAt   DateTime    @default(now())
-  completedAt DateTime?
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  completedAt DateTime?   @map("completed_at") @db.Timestamptz(3)
 
   @@map("orders")
 }
@@ -62,7 +62,7 @@ model Review {
   id        Int      @id @default(autoincrement())
   name      String?
   message   String
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@map("reviews")
 }
