@@ -1,4 +1,5 @@
 import { getWorks } from "@/lib/works";
+import Link from "next/link";
 import { Suspense } from "react";
 
 async function WorksList() {
@@ -11,7 +12,9 @@ async function WorksList() {
   return (
     <ul>
       {works.map((work) => (
-        <li key={work.id}>{work.title}</li>
+        <li key={work.id}>
+          <Link href={`/works/${work.id}`}>{work.title}</Link>
+        </li>
       ))}
     </ul>
   );

@@ -6,3 +6,9 @@ export async function getWorks(status: Status) {
     where: { status },
   });
 }
+
+export async function getWork(id: number, status: Status) {
+  return prisma.work.findUnique({
+    where: { id, status },
+  });
+}
