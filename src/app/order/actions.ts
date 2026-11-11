@@ -1,5 +1,6 @@
 "use server";
 
+import { createOrder } from "@/lib/orders";
 import z from "zod";
 
 const orderSchema = z.object({
@@ -19,6 +20,8 @@ export async function sendOrder(formData: FormData) {
     console.log("не прошло", result.error.issues);
     return;
   }
+
+  await createOrder(result.data);
 
   console.log("прошло", result.data);
 }
