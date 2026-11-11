@@ -1,6 +1,7 @@
 "use server";
 
 import { createOrder } from "@/lib/orders";
+import { redirect } from "next/navigation";
 import z from "zod";
 
 const orderSchema = z.object({
@@ -22,6 +23,6 @@ export async function sendOrder(formData: FormData) {
   }
 
   await createOrder(result.data);
-
   console.log("прошло", result.data);
+  redirect("/order/thanks");
 }
