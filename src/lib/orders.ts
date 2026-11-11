@@ -1,6 +1,7 @@
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
 
-export async function createOrder(data: { name: string, email: string, message: string }) {
-  return prisma.order.create({data});
+export async function createOrder(data: Pick<Prisma.OrderCreateInput, "name" | "email" | "message">) {
+  return prisma.order.create({ data });
 }
