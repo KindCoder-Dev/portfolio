@@ -18,11 +18,9 @@ export async function sendOrder(formData: FormData) {
   });
 
   if (!result.success) {
-    console.log("не прошло", result.error.issues);
     return;
   }
 
   await createOrder(result.data);
-  console.log("прошло", result.data);
   redirect("/order/thanks");
 }
