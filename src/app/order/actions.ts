@@ -12,17 +12,20 @@ const orderSchema = z.object({
 
 export type OrderState = {
   errors?: { name?: string[], email?: string[], message?: string[] };
+  values?: { name: string, email: string, message: string }
 }
 
 export async function sendOrder(_prevState: OrderState, formData: FormData): Promise<OrderState> {
-  const result = orderSchema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    message: formData.get("message"),
-  });
+  const values = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    message: String(formData.get("message") ?? "")
+  }
+
+  const result = orderSchema.safeParse(values);
 
   if (!result.success) {
-    return { errors: z.flattenError(result.error).fieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors, values };
   }
 
   await createOrder(result.data);
