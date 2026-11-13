@@ -1,19 +1,26 @@
+'use client';
+
 import { sendOrder } from "@/app/order/actions";
+import { useActionState } from "react";
 
 export default function OrderForm() {
+  const [state, formAction] = useActionState(sendOrder, {});
   return (
-    <form id="order-form" action={sendOrder}>
+    <form id="order-form" action={formAction}>
       <div>
         <label htmlFor="name">Имя</label>
         <input id="name" name="name" type="text" required />
+        {state.errors?.name && <p>{state.errors.name[0]}</p>}
       </div>
       <div>
         <label htmlFor="email">Почта</label>
         <input id="email" name="email" type="email" required />
+        {state.errors?.email && <p>{state.errors.email[0]}</p>}
       </div>
       <div>
         <label htmlFor="message">Сообщение</label>
         <input id="message" name="message" type="text" required />
+        {state.errors?.message && <p>{state.errors.message[0]}</p>}
       </div>
       <button type="submit">Отправить</button>
     </form>
