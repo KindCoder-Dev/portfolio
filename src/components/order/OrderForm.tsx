@@ -4,7 +4,7 @@ import { sendOrder } from "@/app/order/actions";
 import { useActionState } from "react";
 
 export default function OrderForm() {
-  const [state, formAction] = useActionState(sendOrder, {});
+  const [state, formAction, pending] = useActionState(sendOrder, {});
   return (
     <form id="order-form" action={formAction}>
       <div>
@@ -22,7 +22,7 @@ export default function OrderForm() {
         <input id="message" name="message" type="text" defaultValue={state.values?.message} required />
         {state.errors?.message && <p>{state.errors.message[0]}</p>}
       </div>
-      <button type="submit">Отправить</button>
+      <button type="submit" disabled={pending}>{pending ? 'Отправляем...' : 'Отправить'}</button>
     </form>
   );
 }
