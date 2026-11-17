@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "KindCoder - портфолио веб-разработчика",
-  description: "Портфолио веб-разработчика KindCoder: проекты на Next.js и TypeScript, отзывы и форма заявки.",
+  description:
+    "Портфолио веб-разработчика KindCoder: проекты на Next.js и TypeScript, отзывы и форма заявки.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
