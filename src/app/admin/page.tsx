@@ -1,3 +1,4 @@
+import LogoutButton from "@/components/logout/logout-button";
 import { requireAdmin } from "@/lib/dal";
 import { Suspense } from "react";
 
@@ -9,7 +10,10 @@ async function AdminGreeting() {
 export default function AdminPage() {
   return (
     <>
-      <h1>Админка</h1>
+      <header>
+        <h1>Админка</h1>
+        <LogoutButton />
+      </header>
       <Suspense fallback={<p>Проверка прав...</p>}>
         <AdminGreeting />
       </Suspense>
