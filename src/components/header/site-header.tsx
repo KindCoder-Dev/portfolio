@@ -1,3 +1,4 @@
+import { SECTIONS } from "@/lib/sections";
 import Link from "next/link";
 type NavLink = {
   href: string;
@@ -10,11 +11,15 @@ const links: NavLink[] = [
     label: "Главная",
   },
   {
-    href: "/works",
+    href: `/#${SECTIONS.works}`,
     label: "Работы",
   },
   {
-    href: "/order",
+    href: `/#${SECTIONS.reviews}`,
+    label: "Отзывы",
+  },
+  {
+    href: `/#${SECTIONS.order}`,
     label: "Оставить заявку",
   },
 ];
