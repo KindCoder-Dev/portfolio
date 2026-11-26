@@ -18,7 +18,7 @@ async function ReviewsList() {
   );
 }
 
-export function Reviews() {
+export default function Reviews() {
   return (
     <>
       <h2>Отзывы</h2>
