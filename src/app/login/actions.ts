@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@/lib/auth";
-import { APIError } from "better-auth";
+import { isAPIError } from "better-auth/api";
 import { redirect } from "next/navigation";
 import z from "zod";
 
@@ -39,7 +39,7 @@ export async function signIn(
   try {
     await auth.api.signInEmail({ body: result.data });
   } catch (error) {
-    if (error instanceof APIError) {
+    if (isAPIError(error)) {
       return { error: "Неверная почта или пароль", email: raw.email };
     }
     throw error;
