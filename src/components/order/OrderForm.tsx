@@ -1,6 +1,6 @@
 "use client";
 
-import { sendOrder } from "@/app/order/actions";
+import { sendOrder } from "@/app/(site)/order/actions";
 import { useActionState } from "react";
 
 export default function OrderForm() {
