@@ -1,12 +1,38 @@
-import { Reviews } from "@/components/reviews/Reviews";
-import Link from "next/link";
+import OrderForm from "@/components/order/OrderForm";
+import Reviews from "@/components/reviews/Reviews";
+import SiteWorks from "@/components/works/site-works";
+import { SECTIONS } from "@/lib/sections";
+import type { ReactElement } from "react";
+
+type Section = {
+  id: string;
+  section: ReactElement;
+};
+
+const sections: Section[] = [
+  {
+    id: SECTIONS.works,
+    section: <SiteWorks />,
+  },
+  {
+    id: SECTIONS.reviews,
+    section: <Reviews />,
+  },
+  {
+    id: SECTIONS.order,
+    section: <OrderForm />,
+  },
+];
 
 export default function Home() {
   return (
     <>
       <h1>Portfolio KindCoder.dev</h1>
-      <Link href="/order">Оставить заявку</Link>
-      <Reviews />
+      {sections.map(({ id, section }) => (
+        <section id={id} key={id}>
+          {section}
+        </section>
+      ))}
     </>
   );
 }
