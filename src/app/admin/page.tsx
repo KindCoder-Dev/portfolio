@@ -1,4 +1,4 @@
-import LogoutButton from "@/components/logout/logout-button";
+import LogoutButton from "@/components/auth/logout-button";
 import { requireAdmin } from "@/lib/dal";
 import { Suspense } from "react";
 

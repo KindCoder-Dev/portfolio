@@ -1,4 +1,4 @@
-import LoginForm from "@/components/login/login-form";
+import LoginForm from "@/components/auth/login-form";
 import { getAdmin } from "@/lib/dal";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
