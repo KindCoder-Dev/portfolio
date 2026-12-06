@@ -3,6 +3,8 @@
 import { sendOrder } from "@/app/(site)/order/actions";
 import { useActionState } from "react";
 
+const fieldClass = "bg-surface border border-muted rounded-md py-1 px-2";
+
 export default function OrderForm() {
   const [state, formAction, pending] = useActionState(sendOrder, {});
   return (
@@ -10,8 +12,11 @@ export default function OrderForm() {
       <h2>Форма для заявок</h2>
       <form id="order-form" action={formAction}>
         <div>
-          <label htmlFor="name">Имя</label>
+          <label htmlFor="name" className="text-muted">
+            Имя
+          </label>
           <input
+            className={fieldClass}
             id="name"
             name="name"
             type="text"
@@ -21,8 +26,11 @@ export default function OrderForm() {
           {state.errors?.name && <p>{state.errors.name[0]}</p>}
         </div>
         <div>
-          <label htmlFor="email">Почта</label>
+          <label htmlFor="email" className="text-muted">
+            Почта
+          </label>
           <input
+            className={fieldClass}
             id="email"
             name="email"
             type="email"
@@ -32,8 +40,11 @@ export default function OrderForm() {
           {state.errors?.email && <p>{state.errors.email[0]}</p>}
         </div>
         <div>
-          <label htmlFor="message">Сообщение</label>
+          <label htmlFor="message" className="text-muted">
+            Сообщение
+          </label>
           <input
+            className={fieldClass}
             id="message"
             name="message"
             type="text"
