@@ -3,7 +3,9 @@
 import { sendOrder } from "@/app/(site)/order/actions";
 import { useActionState } from "react";
 
-const fieldClass = "bg-surface border border-muted rounded-md py-1 px-2";
+const fieldInputClass =
+  "bg-surface border border-muted rounded-md px-4 placeholder:text-muted";
+const fieldLabelClass = "text-muted text-sm";
 
 export default function OrderForm() {
   const [state, formAction, pending] = useActionState(sendOrder, {});
@@ -16,15 +18,16 @@ export default function OrderForm() {
         className="flex flex-col gap-6 max-w-146"
       >
         <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-muted">
+          <label htmlFor="name" className={fieldLabelClass}>
             Имя
           </label>
           <input
-            className={fieldClass}
+            className={`${fieldInputClass} h-12`}
             id="name"
             name="name"
             type="text"
             defaultValue={state.values?.name}
+            placeholder="Как к вам обращаться"
             required
           />
           {state.errors?.name && (
@@ -32,15 +35,16 @@ export default function OrderForm() {
           )}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-muted">
+          <label htmlFor="email" className={fieldLabelClass}>
             Почта
           </label>
           <input
-            className={fieldClass}
+            className={`${fieldInputClass} h-12`}
             id="email"
             name="email"
             type="email"
             defaultValue={state.values?.email}
+            placeholder="name@example.com"
             required
           />
           {state.errors?.email && (
@@ -48,15 +52,15 @@ export default function OrderForm() {
           )}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="message" className="text-muted">
+          <label htmlFor="message" className={fieldLabelClass}>
             Сообщение
           </label>
-          <input
-            className={fieldClass}
+          <textarea
+            className={`${fieldInputClass} min-h-36 max-h-72 py-3 resize-none field-sizing-content`}
             id="message"
             name="message"
-            type="text"
             defaultValue={state.values?.message}
+            placeholder="Коротко о задаче"
             required
           />
           {state.errors?.message && (
