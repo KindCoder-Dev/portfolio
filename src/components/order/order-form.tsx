@@ -10,8 +10,12 @@ export default function OrderForm() {
   return (
     <>
       <h2>Форма для заявок</h2>
-      <form id="order-form" action={formAction}>
-        <div>
+      <form
+        id="order-form"
+        action={formAction}
+        className="flex flex-col gap-6 max-w-146"
+      >
+        <div className="flex flex-col gap-2">
           <label htmlFor="name" className="text-muted">
             Имя
           </label>
@@ -23,9 +27,11 @@ export default function OrderForm() {
             defaultValue={state.values?.name}
             required
           />
-          {state.errors?.name && <p>{state.errors.name[0]}</p>}
+          {state.errors?.name && (
+            <p className="text-sm text-error">{state.errors.name[0]}</p>
+          )}
         </div>
-        <div>
+        <div className="flex flex-col gap-2">
           <label htmlFor="email" className="text-muted">
             Почта
           </label>
@@ -37,9 +43,11 @@ export default function OrderForm() {
             defaultValue={state.values?.email}
             required
           />
-          {state.errors?.email && <p>{state.errors.email[0]}</p>}
+          {state.errors?.email && (
+            <p className="text-sm text-error">{state.errors.email[0]}</p>
+          )}
         </div>
-        <div>
+        <div className="flex flex-col gap-2">
           <label htmlFor="message" className="text-muted">
             Сообщение
           </label>
@@ -51,9 +59,15 @@ export default function OrderForm() {
             defaultValue={state.values?.message}
             required
           />
-          {state.errors?.message && <p>{state.errors.message[0]}</p>}
+          {state.errors?.message && (
+            <p className="text-sm text-error">{state.errors.message[0]}</p>
+          )}
         </div>
-        <button type="submit" disabled={pending}>
+        <button
+          type="submit"
+          disabled={pending}
+          className="cursor-pointer self-end bg-accent text-background font-bold min-h-12 px-6 rounded-md enabled:hover:bg-accent-hover disabled:opacity-60 enabled:active:bg-accent-active"
+        >
           {pending ? "Отправляем..." : "Отправить"}
         </button>
       </form>

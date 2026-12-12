@@ -9,8 +9,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: #00c896;
+  --color-accent-hover: #33d9ab;
+  --color-accent-active: #00a87e;
   --color-muted: #8aabbf;
   --color-surface: #081422;
+  --color-error: #ff6b6b;
 }
 
 html {
