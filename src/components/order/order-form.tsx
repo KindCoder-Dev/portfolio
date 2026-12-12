@@ -4,8 +4,8 @@ import { sendOrder } from "@/app/(site)/order/actions";
 import { useActionState } from "react";
 
 const fieldInputClass =
-  "bg-surface border border-muted rounded-md px-4 placeholder:text-muted";
-const fieldLabelClass = "text-muted text-sm";
+  "rounded-md border border-muted bg-surface px-4 placeholder:text-muted";
+const fieldLabelClass = "text-sm text-muted";
 
 export default function OrderForm() {
   const [state, formAction, pending] = useActionState(sendOrder, {});
@@ -15,7 +15,7 @@ export default function OrderForm() {
       <form
         id="order-form"
         action={formAction}
-        className="flex flex-col gap-6 max-w-146"
+        className="flex max-w-146 flex-col gap-6"
       >
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className={fieldLabelClass}>
@@ -56,7 +56,7 @@ export default function OrderForm() {
             Сообщение
           </label>
           <textarea
-            className={`${fieldInputClass} min-h-36 max-h-72 py-3 resize-none field-sizing-content`}
+            className={`${fieldInputClass} field-sizing-content max-h-72 min-h-36 resize-none py-3`}
             id="message"
             name="message"
             defaultValue={state.values?.message}
@@ -70,7 +70,7 @@ export default function OrderForm() {
         <button
           type="submit"
           disabled={pending}
-          className="cursor-pointer self-end bg-accent text-background font-bold min-h-12 px-6 rounded-md enabled:hover:bg-accent-hover disabled:opacity-60 enabled:active:bg-accent-active"
+          className="min-h-12 cursor-pointer self-end rounded-md bg-accent px-6 font-bold text-background enabled:hover:bg-accent-hover enabled:active:bg-accent-active disabled:opacity-60"
         >
           {pending ? "Отправляем..." : "Отправить"}
         </button>
