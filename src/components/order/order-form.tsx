@@ -4,7 +4,7 @@ import { sendOrder } from "@/app/(site)/order/actions";
 import { useActionState } from "react";
 
 const fieldInputClass =
-  "rounded-md border border-muted bg-surface px-4 placeholder:text-muted";
+  "rounded-md border border-muted bg-surface px-4 outline-hidden transition placeholder:text-muted hover:border-foreground focus:border-accent focus:ring-3 focus:ring-accent/25 aria-invalid:border-error aria-invalid:focus:ring-error/25";
 const fieldLabelClass = "text-sm text-muted";
 
 export default function OrderForm() {
@@ -28,6 +28,7 @@ export default function OrderForm() {
             type="text"
             defaultValue={state.values?.name}
             placeholder="Как к вам обращаться"
+            aria-invalid={Boolean(state.errors?.name)}
             required
           />
           {state.errors?.name && (
@@ -45,6 +46,7 @@ export default function OrderForm() {
             type="email"
             defaultValue={state.values?.email}
             placeholder="name@example.com"
+            aria-invalid={Boolean(state.errors?.email)}
             required
           />
           {state.errors?.email && (
@@ -61,6 +63,7 @@ export default function OrderForm() {
             name="message"
             defaultValue={state.values?.message}
             placeholder="Коротко о задаче"
+            aria-invalid={Boolean(state.errors?.message)}
             required
           />
           {state.errors?.message && (
@@ -70,7 +73,7 @@ export default function OrderForm() {
         <button
           type="submit"
           disabled={pending}
-          className="min-h-12 cursor-pointer self-end rounded-md bg-accent px-6 font-bold text-background enabled:hover:bg-accent-hover enabled:active:bg-accent-active disabled:opacity-60"
+          className="min-h-12 cursor-pointer self-end rounded-md bg-accent px-6 font-bold text-background transition focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent enabled:hover:bg-accent-hover enabled:active:translate-y-px enabled:active:bg-accent-active disabled:opacity-60"
         >
           {pending ? "Отправляем..." : "Отправить"}
         </button>
