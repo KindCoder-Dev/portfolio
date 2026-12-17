@@ -1,4 +1,4 @@
-import OrderForm from "@/components/order/order-form";
+import OrderSection from "@/components/order/order-section";
 import Reviews from "@/components/reviews/reviews";
 import SiteWorks from "@/components/works/site-works";
 import { SECTIONS } from "@/lib/sections";
@@ -20,7 +20,7 @@ const sections: Section[] = [
   },
   {
     id: SECTIONS.order,
-    section: <OrderForm />,
+    section: <OrderSection />,
   },
 ];
 
@@ -29,7 +29,7 @@ export default function Home() {
     <>
       <h1>Portfolio KindCoder.dev</h1>
       {sections.map(({ id, section }) => (
-        <section id={id} key={id}>
+        <section id={id} key={id} className="mx-auto max-w-308 px-4">
           {section}
         </section>
       ))}
