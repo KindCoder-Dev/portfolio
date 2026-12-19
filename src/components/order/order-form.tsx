@@ -1,6 +1,7 @@
 "use client";
 
 import { sendOrder } from "@/app/(site)/order/actions";
+import Link from "next/link";
 import { useActionState } from "react";
 
 const fieldInputClass =
@@ -10,13 +11,8 @@ const fieldLabelClass = "text-sm text-muted";
 export default function OrderForm() {
   const [state, formAction, pending] = useActionState(sendOrder, {});
   return (
-    <>
-      <h2>Форма для заявок</h2>
-      <form
-        id="order-form"
-        action={formAction}
-        className="flex max-w-146 flex-col gap-6"
-      >
+    <div className="rounded-xl border border-line bg-surface p-6 md:p-10">
+      <form id="order-form" action={formAction} className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className={fieldLabelClass}>
             Имя
@@ -70,14 +66,24 @@ export default function OrderForm() {
             <p className="text-sm text-error">{state.errors.message[0]}</p>
           )}
         </div>
-        <button
-          type="submit"
-          disabled={pending}
-          className="min-h-12 cursor-pointer self-end rounded-md bg-accent px-6 font-bold text-background transition focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent enabled:hover:bg-accent-hover enabled:active:translate-y-px enabled:active:bg-accent-active disabled:opacity-60"
-        >
-          {pending ? "Отправляем..." : "Отправить"}
-        </button>
+        <p className="-mt-2 text-xs text-muted">
+          Данные из формы нужны только для ответа на заявку. Подробнее —{" "}
+          <Link className="text-accent" href="/datenschutz">
+            Защита данных
+          </Link>
+          .
+        </p>
+        <div className="flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-muted">Все поля обязательны</p>
+          <button
+            type="submit"
+            disabled={pending}
+            className="min-h-12 cursor-pointer rounded-md bg-accent px-6 font-bold text-background transition focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent enabled:hover:bg-accent-hover enabled:active:translate-y-px enabled:active:bg-accent-active disabled:opacity-60"
+          >
+            {pending ? "Отправляем..." : "Отправить"}
+          </button>
+        </div>
       </form>
-    </>
+    </div>
   );
 }
