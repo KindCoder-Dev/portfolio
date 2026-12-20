@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 
 const fieldInputClass =
-  "rounded-md border border-muted bg-surface px-4 outline-hidden transition placeholder:text-muted hover:border-foreground focus:border-accent focus:ring-3 focus:ring-accent/25 aria-invalid:border-error aria-invalid:focus:ring-error/25";
+  "rounded-md border border-muted bg-surface px-4 outline-hidden transition placeholder:text-muted hover:border-foreground focus:border-accent focus:ring-3 focus:ring-accent/25 disabled:opacity-50 aria-invalid:border-error aria-invalid:focus:ring-error/25";
 const fieldLabelClass = "text-sm text-muted";
 
 export default function OrderForm() {
@@ -25,6 +25,7 @@ export default function OrderForm() {
             defaultValue={state.values?.name}
             placeholder="Как к вам обращаться"
             aria-invalid={Boolean(state.errors?.name)}
+            disabled={pending}
             required
           />
           {state.errors?.name && (
@@ -43,6 +44,7 @@ export default function OrderForm() {
             defaultValue={state.values?.email}
             placeholder="name@example.com"
             aria-invalid={Boolean(state.errors?.email)}
+            disabled={pending}
             required
           />
           {state.errors?.email && (
@@ -60,6 +62,7 @@ export default function OrderForm() {
             defaultValue={state.values?.message}
             placeholder="Коротко о задаче"
             aria-invalid={Boolean(state.errors?.message)}
+            disabled={pending}
             required
           />
           {state.errors?.message && (
@@ -80,7 +83,7 @@ export default function OrderForm() {
             disabled={pending}
             className="min-h-12 cursor-pointer rounded-md bg-accent px-6 font-bold text-background transition focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent enabled:hover:bg-accent-hover enabled:active:translate-y-px enabled:active:bg-accent-active disabled:opacity-60"
           >
-            {pending ? "Отправляем..." : "Отправить"}
+            {pending ? "Отправляем…" : "Отправить"}
           </button>
         </div>
       </form>
