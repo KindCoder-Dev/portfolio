@@ -6,7 +6,7 @@ import z from "zod";
 
 const orderSchema = z.object({
   name: z.string().trim().min(1, "Введите имя"),
-  email: z.email("Введите корректный адрес: abc@de.com"),
+  email: z.email("Введите почту, например name@example.com"),
   message: z.string().trim().min(4, "Минимум 4 символа"),
 });
 
