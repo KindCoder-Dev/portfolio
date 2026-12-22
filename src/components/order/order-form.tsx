@@ -13,6 +13,30 @@ export default function OrderForm() {
   return (
     <div className="rounded-xl border border-line bg-surface p-6 md:p-10">
       <form id="order-form" action={formAction} className="flex flex-col gap-6">
+        {state.failed && (
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-md border border-error/40 bg-error/10 p-4 text-sm/5"
+          >
+            <span aria-hidden="true" className="font-bold text-error">
+              !
+            </span>
+            <div>
+              <h3 className="font-bold">Не удалось отправить</h3>
+              <p className="mt-1">
+                Заявка не сохранилась. Попробуйте ещё раз или напишите в
+                Telegram:{" "}
+                <a
+                  className="text-accent"
+                  target="_blank"
+                  href="https://t.me/KindCoder"
+                >
+                  @KindCoder
+                </a>
+              </p>
+            </div>
+          </div>
+        )}
         <div className="flex flex-col gap-2">
           <label htmlFor="name" className={fieldLabelClass}>
             Имя

@@ -13,6 +13,7 @@ const orderSchema = z.object({
 export type OrderState = {
   errors?: { name?: string[]; email?: string[]; message?: string[] };
   values?: { name: string; email: string; message: string };
+  failed?: boolean;
 };
 
 export async function sendOrder(
@@ -31,6 +32,14 @@ export async function sendOrder(
     return { errors: z.flattenError(result.error).fieldErrors, values };
   }
 
-  await createOrder(result.data);
+  try {
+    await createOrder(result.data);
+  } catch (error) {
+    console.error(error);
+    return {
+      failed: true,
+      values,
+    };
+  }
   redirect("/order/thanks");
 }
