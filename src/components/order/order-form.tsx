@@ -27,7 +27,7 @@ export default function OrderForm() {
                 Заявка не сохранилась. Попробуйте ещё раз или напишите в
                 Telegram:{" "}
                 <a
-                  className="text-accent"
+                  className="text-accent hover:underline"
                   target="_blank"
                   href="https://t.me/KindCoder"
                 >
@@ -95,7 +95,7 @@ export default function OrderForm() {
         </div>
         <p className="-mt-2 text-xs text-muted">
           Данные из формы нужны только для ответа на заявку. Подробнее —{" "}
-          <Link className="text-accent" href="/datenschutz">
+          <Link className="text-accent hover:underline" href="/datenschutz">
             Защита данных
           </Link>
           .
